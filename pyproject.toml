@@ -20,8 +20,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://aureolesobregonsantiago.github.io/flakevault/"
-Source = "https://github.com/aureolesobregonsantiago/flakevault"
+Homepage = "https://aureolesobregonsantiago-eng.github.io/flakevault/"
+Source = "https://github.com/aureolesobregonsantiago-eng/flakevault"
 
 [project.scripts]
 flakevault = "flakevault.cli:main"

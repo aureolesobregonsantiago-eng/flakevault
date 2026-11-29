@@ -7,7 +7,7 @@ First public release of **FlakeVault**: flaky-test detection that lives in your 
 - Free: last 30 runs + job summary. Pro/Team: unlimited history, quarantine, PR comment, Slack (Team)
 
 ```yaml
-- uses: aureolesobregonsantiago/flakevault@v0
+- uses: aureolesobregonsantiago-eng/flakevault@v0
   if: always()
   with:
     junit: "test-results/**/*.xml"

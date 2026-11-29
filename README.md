@@ -16,7 +16,7 @@ permissions:
 steps:
   - uses: actions/checkout@v4
   - run: pytest --junitxml=test-results/junit.xml      # or your runner
-  - uses: aureolesobregonsantiago/flakevault@v0
+  - uses: aureolesobregonsantiago-eng/flakevault@v0
     if: always()
     with:
       junit: "test-results/**/*.xml"
@@ -37,9 +37,9 @@ A test that fails ≥90% of runs without flipping is reported as **broken**, not
 
 ```yaml
   - uses: actions/checkout@v4
-  - uses: aureolesobregonsantiago/flakevault/restore@v0     # fetches .flakevault/quarantine.txt
+  - uses: aureolesobregonsantiago-eng/flakevault/restore@v0     # fetches .flakevault/quarantine.txt
   - run: pytest -p flakevault.pytest_quarantine --junitxml=test-results/junit.xml
-  - uses: aureolesobregonsantiago/flakevault@v0
+  - uses: aureolesobregonsantiago-eng/flakevault@v0
     if: always()
     with: { junit: "test-results/**/*.xml", license-key: "${{ secrets.FLAKEVAULT_LICENSE_KEY }}" }
 ```
