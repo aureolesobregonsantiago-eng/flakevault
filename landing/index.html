@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlakeVault — flaky test detection that never leaves your repo</title>
+<meta name="description" content="Detect, report and auto-quarantine flaky tests in GitHub Actions. Test history lives in your own repo. No SaaS upload, no per-test billing.">
+<style>
+  :root{--bg:#0b0b12;--card:#14141f;--line:#26263a;--txt:#e9e9f2;--mut:#9a9ab3;--acc:#8b5cf6;--ok:#22c55e}
+  *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+  a{color:var(--acc)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}nav b{font-size:20px}
+  .hero{padding:70px 0 40px;text-align:center}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.1;margin:0 0 18px}
+  .hero p{color:var(--mut);font-size:19px;max-width:680px;margin:0 auto 28px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);margin-left:8px}
+  pre{background:#07070c;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;text-align:left;font-size:14px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:40px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.card h3{margin:0 0 8px}
+  .card p{color:var(--mut);margin:0}h2{text-align:center;font-size:32px;margin:70px 0 10px}.sub{text-align:center;color:var(--mut)}
+  .price{font-size:40px;font-weight:700}.price span{font-size:16px;color:var(--mut);font-weight:400}
+  ul.f{padding-left:0;list-style:none}ul.f li{padding:4px 0}ul.f li:before{content:"✓ ";color:var(--ok)}
+  .pop{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+  table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left}th{color:var(--mut);font-weight:500}
+  footer{color:var(--mut);text-align:center;padding:60px 0 40px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>🛡️ FlakeVault</b><span><a href="#pricing">Pricing</a> · <a href="https://github.com/REPLACE_GITHUB_USER/flakevault">GitHub</a></span></nav>
+
+  <section class="hero">
+    <h1>Stop re-running CI.<br>Find your flaky tests in one run.</h1>
+    <p>FlakeVault is a GitHub Action that detects, reports and auto-quarantines flaky tests.
+       Your test history lives in a branch of <em>your</em> repo — nothing is uploaded to anyone's SaaS.</p>
+    <a class="btn" href="https://github.com/marketplace/actions/flakevault">Add to GitHub Actions — free</a>
+    <a class="btn ghost" href="#pricing">See Pro</a>
+    <pre>- uses: REPLACE_GITHUB_USER/flakevault@v0
+  if: always()
+  with:
+    junit: "test-results/**/*.xml"   # pytest, Playwright, Jest, JUnit/Surefire, Go…
+    license-key: ${{ secrets.FLAKEVAULT_LICENSE_KEY }}   # optional (Pro)</pre>
+  </section>
+
+  <div class="grid">
+    <div class="card"><h3>🔒 Zero data egress</h3><p>History is a JSON file on a <code>flakevault-data</code> branch. The only network call is a license check (key only), which makes security review simple.</p></div>
+    <div class="card"><h3>🎯 Real flake signals</h3><p>Same-commit pass/fail, in-run retry passes and flip rate — and it separates <b>flaky</b> from <b>actually broken</b>.</p></div>
+    <div class="card"><h3>🧯 Auto-quarantine</h3><p>Flaky tests keep running but stop blocking merges, until they're fixed. Drop-in pytest plugin; list for Playwright/Jest.</p></div>
+    <div class="card"><h3>💸 Flat price</h3><p>No per-test-result metering. Write more tests without watching a bill grow.</p></div>
+  </div>
+
+  <h2 id="pricing">Simple pricing</h2>
+  <p class="sub">Self-serve. Cancel anytime. Payments and tax handled by Polar (merchant of record).</p>
+  <div class="grid">
+    <div class="card"><h3>Free</h3><div class="price">$0</div>
+      <ul class="f"><li>Flaky + broken test detection</li><li>Job summary report</li><li>Last 30 runs of history</li><li>Any JUnit-XML test runner</li><li>MIT open source</li></ul>
+      <a class="btn ghost" href="https://github.com/marketplace/actions/flakevault">Install</a></div>
+    <div class="card pop"><h3>Pro</h3><div class="price">$19<span>/month per GitHub org</span></div>
+      <ul class="f"><li>Everything in Free</li><li>Unlimited history</li><li>Auto-quarantine list + pytest plugin</li><li>Sticky PR comment</li><li>Up to 10 repos</li></ul>
+      <a class="btn" href="REPLACE_POLAR_CHECKOUT_PRO">Start Pro</a></div>
+    <div class="card"><h3>Team</h3><div class="price">$49<span>/month per GitHub org</span></div>
+      <ul class="f"><li>Everything in Pro</li><li>Unlimited repos</li><li>Slack alerts</li><li>Priority email support</li></ul>
+      <a class="btn ghost" href="REPLACE_POLAR_CHECKOUT_TEAM">Start Team</a></div>
+  </div>
+  <p class="sub">Yearly: 2 months free.</p>
+
+  <h2>How it compares</h2>
+  <table>
+    <tr><th></th><th>FlakeVault</th><th>Hosted flaky-test SaaS</th></tr>
+    <tr><td>Where your test data goes</td><td>Your repo</td><td>Vendor's cloud</td></tr>
+    <tr><td>Billing model</td><td>Flat per org</td><td>Usually metered by test results or seats</td></tr>
+    <tr><td>Setup</td><td>5 lines of YAML</td><td>Account + upload token + reporter</td></tr>
+  </table>
+
+  <footer>© 2026 FlakeVault · Made in CDMX 🇲🇽 · <a href="mailto:REPLACE_SUPPORT_EMAIL">Support</a></footer>
+</div>
+</body>
+</html>

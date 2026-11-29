@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acme.CheckoutTest" tests="3">
+  <testcase classname="com.acme.CheckoutTest" name="paysWithCard" time="1.2">
+    <flakyFailure message="timeout" type="java.util.concurrent.TimeoutException"/>
+  </testcase>
+  <testcase classname="com.acme.CheckoutTest" name="rejectsExpiredCard" time="0.3"/>
+  <testcase classname="com.acme.CheckoutTest" name="legacyFlow" time="0"><skipped/></testcase>
+</testsuite>
