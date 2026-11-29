@@ -1,4 +1,4 @@
-name: "FlakeVault — flaky test detection"
+name: "FlakeVault"
 description: "Detect, report and quarantine flaky tests. History lives in your repo; no test data leaves your CI."
 author: "Santiago Aureoles Obregón"
 branding:
@@ -16,7 +16,7 @@ inputs:
     description: "FlakeVault Pro license key (store it as a secret). Empty = free tier."
     default: ""
   slack-webhook:
-    description: "[Pro] Slack incoming webhook URL (secret)"
+    description: "[Team] Slack incoming webhook URL (secret)"
     default: ""
   fail-on-flaky:
     description: "Fail this step when flaky tests are detected"
@@ -29,6 +29,9 @@ outputs:
   flaky-count:
     description: "Number of flaky tests detected"
     value: ${{ steps.analyze.outputs.flaky-count }}
+  plan:
+    description: "Active plan: free | pro | team"
+    value: ${{ steps.analyze.outputs.plan }}
 
 runs:
   using: "composite"
@@ -59,6 +62,10 @@ runs:
             git show "origin/$BRANCH:history.json" > .flakevault/history.json 2>/dev/null || rm -f .flakevault/history.json
           fi
           flakevault ingest --junit "$JUNIT"
+          # [Pro/Team] compute the quarantine list now so it is stored with the history
+          rm -f .flakevault/quarantine.txt
+          GITHUB_STEP_SUMMARY= GITHUB_OUTPUT= flakevault analyze --md /dev/null \
+            --quarantine .flakevault/quarantine.txt 2>/dev/null || true
           tmp=$(mktemp -d)
           if git rev-parse --verify --quiet "origin/$BRANCH" >/dev/null; then
             git worktree add --quiet "$tmp" "origin/$BRANCH" --detach
@@ -67,7 +74,9 @@ runs:
             (cd "$tmp" && git checkout --quiet --orphan "fv-tmp" && git rm -rf --quiet . 2>/dev/null || true)
           fi
           cp .flakevault/history.json "$tmp/history.json"
-          (cd "$tmp" && git add history.json && git commit --quiet -m "flakevault: run $GITHUB_RUN_ID" || true)
+          if [ -f .flakevault/quarantine.txt ]; then cp .flakevault/quarantine.txt "$tmp/quarantine.txt"
+          else rm -f "$tmp/quarantine.txt"; fi
+          (cd "$tmp" && git add -A . && git commit --quiet -m "flakevault: run $GITHUB_RUN_ID" || true)
           if (cd "$tmp" && git push --quiet origin "HEAD:refs/heads/$BRANCH"); then
             git worktree remove --force "$tmp"; pushed=1; break
           fi
@@ -85,15 +94,10 @@ runs:
       run: |
         set -euo pipefail
         flakevault analyze --md .flakevault/report.md --json .flakevault/report.json \
-          --quarantine .flakevault/quarantine.txt \
           --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-        count=$(python -c "import json;print(sum(t['status']=='flaky' for t in json.load(open('.flakevault/report.json'))['tests']))")
-        echo "flaky-count=$count" >> "$GITHUB_OUTPUT"
-        pro=$(python -c "import flakevault.license as L;print(str(L.is_pro('.flakevault/.license-cache.json')).lower())")
-        echo "pro=$pro" >> "$GITHUB_OUTPUT"
 
     - name: "[Pro] Comment on pull request"
-      if: steps.analyze.outputs.pro == 'true' && github.event_name == 'pull_request'
+      if: steps.analyze.outputs.plan != 'free' && github.event_name == 'pull_request'
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.github-token }}

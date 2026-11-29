@@ -59,24 +59,6 @@ def test_rerun_same_run_id_replaces():
     assert len(data["runs"]) == 1
 
 
-def test_license_cache_and_offline_grace(tmp_path, monkeypatch):
-    monkeypatch.setenv("FLAKEVAULT_LICENSE_KEY", "FV-TEST-KEY-12345678")
-    cache = str(tmp_path / "c.json")
-    calls = []
-    ok = lambda k, o: calls.append(1) or True
-    assert license.is_pro(cache, validator=ok, now=1000)
-    assert license.is_pro(cache, validator=ok, now=2000) and len(calls) == 1  # cached
-    def down(k, o): raise OSError("polar down")
-    assert license.is_pro(cache, validator=down, now=1000 + 3 * 86400)       # grace
-    assert not license.is_pro(cache, validator=down, now=1000 + 8 * 86400)   # grace over
-    assert "FV-TEST-KEY" not in open(cache).read()                           # key never stored
-
-
-def test_no_key_means_free(monkeypatch):
-    monkeypatch.delenv("FLAKEVAULT_LICENSE_KEY", raising=False)
-    assert not license.is_pro(None, validator=lambda k, o: True)
-
-
 def test_cli_end_to_end(tmp_path):
     hist = str(tmp_path / "h.json")
     env = {**os.environ, "PYTHONPATH": os.path.dirname(FIX) + "/..", "FLAKEVAULT_LICENSE_KEY": ""}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="1">
+  <testsuite name="example.com/shop" tests="3" failures="1">
+    <testcase classname="example.com/shop" name="TestPay" time="0.2"><failure message="Failed" type="">timeout</failure></testcase>
+    <testcase classname="example.com/shop" name="TestCart" time="0.1"></testcase>
+    <testcase classname="example.com/shop" name="TestPay" time="0.2"></testcase>
+  </testsuite>
+</testsuites>

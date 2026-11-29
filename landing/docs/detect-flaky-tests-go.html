@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>How to detect flaky tests in Go (gotestsum + GitHub Actions) | FlakeVault</title>
+<meta name="description" content="Find flaky Go tests with go test -count, gotestsum --rerun-fails and JUnit XML, and track them across CI runs."><link rel="canonical" href="https://REPLACE_GITHUB_USER.github.io/flakevault/docs/detect-flaky-tests-go.html">
+<meta property="og:title" content="How to detect flaky tests in Go (gotestsum + GitHub Actions)"><meta property="og:description" content="Find flaky Go tests with go test -count, gotestsum --rerun-fails and JUnit XML, and track them across CI runs."><meta property="og:type" content="article">
+<style>:root{--bg:#0b0b12;--card:#14141f;--line:#26263a;--txt:#e9e9f2;--mut:#a3a3bb;--acc:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--acc)}.wrap{max-width:820px;margin:0 auto;padding:0 20px}nav{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none}h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:36px 0 10px}h2{margin-top:40px}.lead{color:var(--mut);font-size:19px}
+pre{background:#07070c;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-size:14px;line-height:1.5}code{font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}
+.cta{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:20px;margin:40px 0}.note{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:14px;padding:40px 0;border-top:1px solid var(--line);margin-top:50px}ul.docs li{margin:6px 0}</style></head><body><div class="wrap">
+<nav><a href="../index.html"><b>🛡️ FlakeVault</b></a><span><a href="index.html">Guides</a> · <a href="../index.html#pricing">Pricing</a></span></nav>
+<article><h1>How to detect flaky tests in Go (gotestsum + GitHub Actions)</h1>
+<p class="lead">Go tests get flaky from timing, goroutine races and shared state. Here is a CI setup that surfaces them.</p>
+<h2>1. JUnit XML with gotestsum</h2>
+<pre>go install gotest.tools/gotestsum@latest
+gotestsum --junitfile test-results/junit.xml -- -race ./...</pre>
+<h2>2. Rerun failures</h2>
+<pre>gotestsum --junitfile test-results/junit.xml --rerun-fails=2 --packages=./... -- -race</pre>
+<p>With <code>--rerun-fails</code>, gotestsum keeps every attempt in the JUnit file: a test that failed and then passed appears
+twice, failure first. That's by design: the maintainer explains the failures are kept "because they indicate a flaky test"
+(<a href="https://github.com/gotestyourself/gotestsum/issues/281">gotestsum #281</a>). A parser should read those repeated records as
+attempts: fail then pass = flaky.</p>
+<h2>3. Stress a suspect locally</h2>
+<pre>go test -run 'TestPay$' -count=200 -race ./shop/</pre>
+<p><code>-count=N</code> runs the test N times (and disables test caching). Mixed results on the same code confirm a flake.</p>
+<h2>4. Track across CI runs</h2>
+<p>Keep a per-commit history: tests that flip on the same commit, or only pass on rerun, go on the flaky list.
+Tests that fail every time after a commit are regressions.</p>
+<h2>5. Common root causes</h2>
+<ul><li>Missing synchronization (run with <code>-race</code> in CI).</li><li><code>time.Sleep</code> instead of waiting on a channel or condition.</li>
+<li>Map iteration order assumptions.</li><li>Tests sharing ports, temp dirs or global state under <code>t.Parallel()</code>.</li></ul>
+<div class="cta"><b>Skip the scripting.</b> FlakeVault is a free, open-source GitHub Action that
+does all of this from your JUnit XML: same-commit flip detection, retry-pass detection, flaky vs. broken,
+and a job-summary report. History stays on a branch of your repo.
+<pre>- uses: REPLACE_GITHUB_USER/flakevault@v0
+  if: always()
+  with:
+    junit: &quot;test-results/**/*.xml&quot;</pre><a href="../index.html">See FlakeVault</a> · <a href="../index.html#pricing">Pricing</a></div></article>
+<footer>Updated November 28, 2026. © 2026 FlakeVault · <a href="https://github.com/REPLACE_GITHUB_USER/flakevault">GitHub</a></footer></div></body></html>

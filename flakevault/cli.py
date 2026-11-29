@@ -12,34 +12,56 @@ import sys
 import urllib.request
 
 from . import __version__, detect, history, junit, report
-from .license import is_pro
+from .license import resolve_plan
 
-FREE_MAX_RUNS = 30
+FREE_STORE_RUNS = 200      # free tier keeps more than it analyzes, so upgrading shows history
+PAID_STORE_RUNS = 5000
 
 
 def _license_cache(hist_path: str) -> str:
     return os.path.join(os.path.dirname(os.path.abspath(hist_path)), ".license-cache.json")
 
 
+def _plan(a, data):
+    repo = os.environ.get("GITHUB_REPOSITORY", "local")
+    plan = resolve_plan(data, repo, _license_cache(a.history))
+    if plan.reason not in ("no license key", "cached", "validated"):
+        print(f"::warning::FlakeVault: running as {plan.name}: {plan.reason}", file=sys.stderr)
+    return plan
+
+
+def cmd_plan(a) -> int:
+    data = history.load(a.history)
+    plan = _plan(a, data)
+    history.save(a.history, data)
+    print(plan.name)
+    return 0
+
+
 def cmd_ingest(a) -> int:
     results = junit.parse_glob(a.junit)
     data = history.load(a.history)
-    pro = is_pro(_license_cache(a.history))
-    history.add_run(data, results, a.sha, a.run_id, a.branch, None if pro else FREE_MAX_RUNS)
-    history.save(a.history, data)
+    plan = _plan(a, data)
+    history.add_run(data, results, a.sha, a.run_id, a.branch,
+                    FREE_STORE_RUNS if plan.name == "free" else PAID_STORE_RUNS)
+    history.save(a.history, data)   # also persists the repo's license activation id
     print(f"flakevault: ingested {len(results)} test results (run {a.run_id}); "
-          f"history now {len(data['runs'])} runs [{'pro' if pro else 'free'}]")
+          f"history now {len(data['runs'])} runs [plan: {plan.name}]")
     return 0
 
 
 def cmd_analyze(a) -> int:
     data = history.load(a.history)
-    pro = is_pro(_license_cache(a.history))
-    if not pro:
-        data = {**data, "runs": data["runs"][-FREE_MAX_RUNS:]}
+    plan = _plan(a, data)
+    pro = plan.name != "free"
+    if plan.window:
+        data = {**data, "runs": data["runs"][-plan.window:]}
     stats = detect.analyze(data, min_runs=a.min_runs, flip_threshold=a.flip_threshold)
     runs = len(data["runs"])
     md = report.markdown(stats, runs, pro)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"plan={plan.name}\nflaky-count={sum(s.status == 'flaky' for s in stats)}\n")
     if a.md:
         with open(a.md, "w", encoding="utf-8") as f:
             f.write(md)
@@ -50,20 +72,24 @@ def cmd_analyze(a) -> int:
         with open(a.json, "w", encoding="utf-8") as f:
             f.write(report.to_json(stats, runs))
     if a.quarantine:
-        if pro:
+        if plan.allows("quarantine"):
             with open(a.quarantine, "w", encoding="utf-8") as f:
                 f.write("\n".join(report.quarantine(stats)) + "\n")
         else:
             print("flakevault: --quarantine is a Pro feature; skipped", file=sys.stderr)
     if a.slack_webhook:
-        if pro:
+        if plan.allows("slack"):
             payload = report.slack_payload(stats, os.environ.get("GITHUB_REPOSITORY", "repo"),
                                            a.run_url or "")
             req = urllib.request.Request(a.slack_webhook, data=json.dumps(payload).encode(),
                                          headers={"Content-Type": "application/json"})
-            urllib.request.urlopen(req, timeout=10)
+            try:
+                urllib.request.urlopen(req, timeout=10)
+                print("flakevault: Slack alert sent", file=sys.stderr)
+            except OSError as e:   # never fail the build because Slack is down
+                print(f"::warning::FlakeVault: Slack alert failed: {e}", file=sys.stderr)
         else:
-            print("flakevault: Slack alerts are a Pro feature; skipped", file=sys.stderr)
+            print("flakevault: Slack alerts are a Team feature; skipped", file=sys.stderr)
     if not a.md:
         print(md)
     flaky = sum(s.status == "flaky" for s in stats)
@@ -94,6 +120,9 @@ def main(argv=None) -> int:
     z.add_argument("--flip-threshold", type=float, default=0.2)
     z.add_argument("--fail-on-new-flaky", action="store_true")
     z.set_defaults(func=cmd_analyze)
+
+    pl = sub.add_parser("plan", help="print the active plan (free|pro|team)")
+    pl.set_defaults(func=cmd_plan)
 
     a = p.parse_args(argv)
     try:

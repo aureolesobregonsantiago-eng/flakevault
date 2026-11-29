@@ -33,8 +33,8 @@ def markdown(stats: list[TestStats], runs: int, pro: bool, limit: int = 25) -> s
         lines += ["No flaky tests detected. 🎉", ""]
     if not pro:
         lines += ["---", "_Free tier: last 30 runs, step summary only. "
-                  "[FlakeVault Pro](" + UPGRADE_URL + ") adds unlimited history, "
-                  "auto-quarantine, PR comments and Slack alerts._"]
+                  "[FlakeVault Pro/Team](" + UPGRADE_URL + ") adds unlimited history, "
+                  "auto-quarantine and PR comments (Team: Slack alerts, unlimited repos)._"]
     return "\n".join(lines) + "\n"
 
 

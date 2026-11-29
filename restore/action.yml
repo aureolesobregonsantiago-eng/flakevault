@@ -1,0 +1,27 @@
+name: "FlakeVault — restore quarantine list"
+description: "Run BEFORE your tests: fetches .flakevault/quarantine.txt from the history branch (Pro/Team)."
+branding: { icon: "shield", color: "purple" }
+inputs:
+  history-branch:
+    description: "Branch where FlakeVault stores history"
+    default: "flakevault-data"
+outputs:
+  count:
+    description: "Number of quarantined tests"
+    value: ${{ steps.r.outputs.count }}
+runs:
+  using: "composite"
+  steps:
+    - id: r
+      shell: bash
+      env: { BRANCH: "${{ inputs.history-branch }}" }
+      run: |
+        mkdir -p .flakevault
+        if git fetch --quiet origin "$BRANCH" 2>/dev/null && \
+           git show "origin/$BRANCH:quarantine.txt" > .flakevault/quarantine.txt 2>/dev/null; then
+          n=$(grep -c . .flakevault/quarantine.txt || true)
+        else
+          rm -f .flakevault/quarantine.txt; n=0
+        fi
+        echo "count=$n" >> "$GITHUB_OUTPUT"
+        echo "FlakeVault: $n quarantined tests"

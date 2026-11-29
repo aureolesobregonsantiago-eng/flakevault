@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,8 +8,20 @@ version = "0.1.0"
 description = "Flaky-test intelligence that lives in your repo. No test data leaves your CI."
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
+authors = [{name = "Santiago Aureoles Obregón"}]
+keywords = ["flaky tests", "junit", "github actions", "pytest", "playwright", "ci"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Framework :: Pytest",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://REPLACE_GITHUB_USER.github.io/flakevault/"
+Source = "https://github.com/REPLACE_GITHUB_USER/flakevault"
 
 [project.scripts]
 flakevault = "flakevault.cli:main"

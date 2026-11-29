@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Flaky test guides | FlakeVault</title>
+<meta name="description" content="Guides to detecting and quarantining flaky tests in CI."><link rel="canonical" href="https://REPLACE_GITHUB_USER.github.io/flakevault/docs/">
+<meta property="og:title" content="Flaky test guides"><meta property="og:description" content="Guides to detecting and quarantining flaky tests in CI."><meta property="og:type" content="article">
+<style>:root{--bg:#0b0b12;--card:#14141f;--line:#26263a;--txt:#e9e9f2;--mut:#a3a3bb;--acc:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--acc)}.wrap{max-width:820px;margin:0 auto;padding:0 20px}nav{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none}h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:36px 0 10px}h2{margin-top:40px}.lead{color:var(--mut);font-size:19px}
+pre{background:#07070c;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-size:14px;line-height:1.5}code{font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}
+.cta{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:20px;margin:40px 0}.note{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:14px;padding:40px 0;border-top:1px solid var(--line);margin-top:50px}ul.docs li{margin:6px 0}</style></head><body><div class="wrap">
+<nav><a href="../index.html"><b>🛡️ FlakeVault</b></a><span><a href="index.html">Guides</a> · <a href="../index.html#pricing">Pricing</a></span></nav>
+<article><h1>Flaky test guides</h1><ul class="docs"><li><a href="detect-flaky-tests-pytest.html">How to detect flaky tests in pytest (GitHub Actions)</a> — Find flaky pytest tests with pytest-rerunfailures and JUnit XML, tell them apart from broken tests, and track them across CI runs.</li>
+<li><a href="detect-flaky-tests-jest.html">How to detect flaky tests in Jest (GitHub Actions)</a> — Detect flaky Jest tests in CI using jest-junit and cross-run history, and why jest.retryTimes alone hides the problem.</li>
+<li><a href="detect-flaky-tests-playwright.html">How to detect flaky tests in Playwright (GitHub Actions)</a> — Make Playwright&#x27;s JUnit reporter include retries, detect flaky tests in CI, and quarantine them without hiding them.</li>
+<li><a href="detect-flaky-tests-go.html">How to detect flaky tests in Go (gotestsum + GitHub Actions)</a> — Find flaky Go tests with go test -count, gotestsum --rerun-fails and JUnit XML, and track them across CI runs.</li>
+<li><a href="quarantine-flaky-tests-github-actions.html">How to quarantine flaky tests in GitHub Actions</a> — A practical quarantine workflow for GitHub Actions: detect flaky tests, stop them blocking merges, keep running them, and un-quarantine when fixed.</li>
+<li><a href="buildpulse-alternative.html">BuildPulse alternative: self-hosted flaky test detection</a> — An honest comparison of BuildPulse and FlakeVault for flaky test detection: pricing, data location, and when each makes sense.</li>
+<li><a href="currents-alternative.html">Currents.dev alternative for flaky test detection</a> — An honest comparison of Currents and FlakeVault: Playwright dashboards vs. in-repo flaky test detection, pricing and data location.</li></ul></article>
+<footer>Updated November 28, 2026. © 2026 FlakeVault · <a href="https://github.com/REPLACE_GITHUB_USER/flakevault">GitHub</a></footer></div></body></html>

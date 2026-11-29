@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>How to detect flaky tests in Playwright (GitHub Actions) | FlakeVault</title>
+<meta name="description" content="Make Playwright&#x27;s JUnit reporter include retries, detect flaky tests in CI, and quarantine them without hiding them."><link rel="canonical" href="https://REPLACE_GITHUB_USER.github.io/flakevault/docs/detect-flaky-tests-playwright.html">
+<meta property="og:title" content="How to detect flaky tests in Playwright (GitHub Actions)"><meta property="og:description" content="Make Playwright&#x27;s JUnit reporter include retries, detect flaky tests in CI, and quarantine them without hiding them."><meta property="og:type" content="article">
+<style>:root{--bg:#0b0b12;--card:#14141f;--line:#26263a;--txt:#e9e9f2;--mut:#a3a3bb;--acc:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--acc)}.wrap{max-width:820px;margin:0 auto;padding:0 20px}nav{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none}h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:36px 0 10px}h2{margin-top:40px}.lead{color:var(--mut);font-size:19px}
+pre{background:#07070c;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-size:14px;line-height:1.5}code{font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}
+.cta{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:20px;margin:40px 0}.note{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:14px;padding:40px 0;border-top:1px solid var(--line);margin-top:50px}ul.docs li{margin:6px 0}</style></head><body><div class="wrap">
+<nav><a href="../index.html"><b>🛡️ FlakeVault</b></a><span><a href="index.html">Guides</a> · <a href="../index.html#pricing">Pricing</a></span></nav>
+<article><h1>How to detect flaky tests in Playwright (GitHub Actions)</h1>
+<p class="lead">Playwright already knows when a test is flaky: it passed on a retry. The trick is getting that information
+out of the run and tracking it over time.</p>
+<h2>1. Enable retries in CI</h2>
+<pre>// playwright.config.ts
+export default defineConfig({
+  retries: process.env.CI ? 2 : 0,
+  reporter: [
+    ['list'],
+    ['junit', { outputFile: 'test-results/junit.xml', includeRetries: true }],
+  ],
+});</pre>
+<h2>2. Turn on <code>includeRetries</code></h2>
+<p>Playwright's JUnit reporter only writes retry details when <code>includeRetries</code> is on (or
+<code>PLAYWRIGHT_JUNIT_INCLUDE_RETRIES=1</code>). With it, a test that passed on retry is written as a passing
+<code>&lt;testcase&gt;</code> with one <code>&lt;flakyFailure&gt;</code> per failed attempt, and a test that failed every
+attempt gets <code>&lt;failure&gt;</code> plus <code>&lt;rerunFailure&gt;</code> entries
+(<a href="https://github.com/microsoft/playwright/blob/main/packages/playwright/src/reporters/junit.ts">reporter source</a>).
+Without it, a flaky test looks like a plain pass.</p>
+<h2>3. Track flakes across runs</h2>
+<p>One run tells you a test was flaky <em>today</em>. History tells you which tests are flaky <em>often</em>, and which
+just broke. Store per-commit results and flag tests that flipped on the same commit or keep passing only on retry.</p>
+<h2>4. Healing vs. detection</h2>
+<p>Playwright's Test Agents include a "healer" that can repair failing tests (<a href="https://playwright.dev/docs/test-agents">docs</a>).
+That fixes a test you already know is failing; detection tells you which tests to look at, and whether a failure is a flake or a real bug.</p>
+<h2>5. Quarantine</h2>
+<p>Run quarantined tests in a separate, non-blocking job, or tag them (<code>@quarantine</code>) and use
+<code>--grep-invert @quarantine</code> in the blocking job and <code>--grep @quarantine</code> in the non-blocking one.</p>
+<div class="cta"><b>Skip the scripting.</b> FlakeVault is a free, open-source GitHub Action that
+does all of this from your JUnit XML: same-commit flip detection, retry-pass detection, flaky vs. broken,
+and a job-summary report. History stays on a branch of your repo.
+<pre>- uses: REPLACE_GITHUB_USER/flakevault@v0
+  if: always()
+  with:
+    junit: &quot;test-results/**/*.xml&quot;</pre><a href="../index.html">See FlakeVault</a> · <a href="../index.html#pricing">Pricing</a></div></article>
+<footer>Updated November 28, 2026. © 2026 FlakeVault · <a href="https://github.com/REPLACE_GITHUB_USER/flakevault">GitHub</a></footer></div></body></html>

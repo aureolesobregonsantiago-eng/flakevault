@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites><testsuite name="pytest" tests="2">
+  <testcase classname="test_rerun" name="test_eventually_passes"/>
+  <testcase classname="test_rerun" name="test_eventually_passes" time="0.01"/>
+  <testcase classname="test_rerun" name="test_always_fails"/>
+  <testcase classname="test_rerun" name="test_always_fails"/>
+  <testcase classname="test_rerun" name="test_always_fails" time="0.01"><failure message="assert False">AssertionError</failure></testcase>
+</testsuite></testsuites>

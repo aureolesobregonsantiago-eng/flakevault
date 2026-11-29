@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>BuildPulse alternative: self-hosted flaky test detection | FlakeVault</title>
+<meta name="description" content="An honest comparison of BuildPulse and FlakeVault for flaky test detection: pricing, data location, and when each makes sense."><link rel="canonical" href="https://REPLACE_GITHUB_USER.github.io/flakevault/docs/buildpulse-alternative.html">
+<meta property="og:title" content="BuildPulse alternative: self-hosted flaky test detection"><meta property="og:description" content="An honest comparison of BuildPulse and FlakeVault for flaky test detection: pricing, data location, and when each makes sense."><meta property="og:type" content="article">
+<style>:root{--bg:#0b0b12;--card:#14141f;--line:#26263a;--txt:#e9e9f2;--mut:#a3a3bb;--acc:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--acc)}.wrap{max-width:820px;margin:0 auto;padding:0 20px}nav{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none}h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:36px 0 10px}h2{margin-top:40px}.lead{color:var(--mut);font-size:19px}
+pre{background:#07070c;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-size:14px;line-height:1.5}code{font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}
+.cta{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:20px;margin:40px 0}.note{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:14px;padding:40px 0;border-top:1px solid var(--line);margin-top:50px}ul.docs li{margin:6px 0}</style></head><body><div class="wrap">
+<nav><a href="../index.html"><b>🛡️ FlakeVault</b></a><span><a href="index.html">Guides</a> · <a href="../index.html#pricing">Pricing</a></span></nav>
+<article><h1>BuildPulse alternative: self-hosted flaky test detection</h1>
+<p class="lead">BuildPulse is an established flaky-test and CI analytics product. FlakeVault is a much smaller,
+open-source GitHub Action. Here is when each one fits.</p>
+<p class="note">BuildPulse details are from <a href="https://buildpulse.io/pricing">buildpulse.io/pricing</a>, checked November 28, 2026. Prices change; check the source.</p>
+<table><tr><th></th><th>BuildPulse</th><th>FlakeVault</th></tr>
+<tr><td>Entry price</td><td>Startup $99/month (3M tests/month, 5 seats), 14-day trial</td><td>Free tier; Pro $19/month per GitHub org</td></tr>
+<tr><td>Higher tiers</td><td>Team $249/month, Growth $499/month, Enterprise</td><td>Team $49/month (unlimited repos, Slack)</td></tr>
+<tr><td>Where results are stored</td><td>BuildPulse's service</td><td>A branch in your own repo</td></tr>
+<tr><td>CI support</td><td>Any CI, plus their own CI runners</td><td>GitHub Actions (CLI works anywhere)</td></tr>
+<tr><td>Beyond flakes</td><td>Code coverage, per-repo CI metrics, Jira/Slack integrations, REST API, MCP server</td><td>Flaky detection, quarantine, PR comment, Slack (Team)</td></tr>
+<tr><td>Compliance</td><td>SOC 2 Type I in progress (per pricing page)</td><td>No vendor storage; only a license check is sent</td></tr></table>
+<h2>Choose BuildPulse if</h2><ul><li>You want coverage and CI metrics in the same tool, or run CI outside GitHub Actions.</li><li>You want a vendor-hosted dashboard and support.</li></ul>
+<h2>Choose FlakeVault if</h2><ul><li>Your test results can't leave your GitHub org, or you'd rather not add a vendor to your security review.</li>
+<li>You only need flaky detection and quarantine, at a flat price.</li><li>You want something open source you can read in an afternoon.</li></ul>
+<div class="cta"><b>Skip the scripting.</b> FlakeVault is a free, open-source GitHub Action that
+does all of this from your JUnit XML: same-commit flip detection, retry-pass detection, flaky vs. broken,
+and a job-summary report. History stays on a branch of your repo.
+<pre>- uses: REPLACE_GITHUB_USER/flakevault@v0
+  if: always()
+  with:
+    junit: &quot;test-results/**/*.xml&quot;</pre><a href="../index.html">See FlakeVault</a> · <a href="../index.html#pricing">Pricing</a></div></article>
+<footer>Updated November 28, 2026. © 2026 FlakeVault · <a href="https://github.com/REPLACE_GITHUB_USER/flakevault">GitHub</a></footer></div></body></html>

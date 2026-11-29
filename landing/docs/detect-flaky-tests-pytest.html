@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>How to detect flaky tests in pytest (GitHub Actions) | FlakeVault</title>
+<meta name="description" content="Find flaky pytest tests with pytest-rerunfailures and JUnit XML, tell them apart from broken tests, and track them across CI runs."><link rel="canonical" href="https://REPLACE_GITHUB_USER.github.io/flakevault/docs/detect-flaky-tests-pytest.html">
+<meta property="og:title" content="How to detect flaky tests in pytest (GitHub Actions)"><meta property="og:description" content="Find flaky pytest tests with pytest-rerunfailures and JUnit XML, tell them apart from broken tests, and track them across CI runs."><meta property="og:type" content="article">
+<style>:root{--bg:#0b0b12;--card:#14141f;--line:#26263a;--txt:#e9e9f2;--mut:#a3a3bb;--acc:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:var(--acc)}.wrap{max-width:820px;margin:0 auto;padding:0 20px}nav{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none}h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:36px 0 10px}h2{margin-top:40px}.lead{color:var(--mut);font-size:19px}
+pre{background:#07070c;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;font-size:14px;line-height:1.5}code{font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card)}
+.cta{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:20px;margin:40px 0}.note{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:14px;padding:40px 0;border-top:1px solid var(--line);margin-top:50px}ul.docs li{margin:6px 0}</style></head><body><div class="wrap">
+<nav><a href="../index.html"><b>🛡️ FlakeVault</b></a><span><a href="index.html">Guides</a> · <a href="../index.html#pricing">Pricing</a></span></nav>
+<article><h1>How to detect flaky tests in pytest (GitHub Actions)</h1>
+<p class="lead">A flaky test passes and fails on the same code. In pytest, you can catch flakes two ways:
+inside one CI run (reruns) and across runs (same commit, different result).</p>
+<h2>1. Emit JUnit XML</h2>
+<p>pytest writes JUnit XML natively:</p>
+<pre>pytest --junitxml=test-results/junit.xml</pre>
+<h2>2. Rerun failures to surface flakes inside one run</h2>
+<p><a href="https://github.com/pytest-dev/pytest-rerunfailures">pytest-rerunfailures</a> re-runs failed tests.
+A test that fails and then passes on rerun is the strongest flaky signal you can get from a single run.</p>
+<pre>pip install pytest-rerunfailures
+pytest --reruns 2 --junitxml=test-results/junit.xml</pre>
+<p><b>Watch out:</b> the JUnit format of reruns has changed between plugin versions. Recent versions write an extra,
+empty <code>&lt;testcase&gt;</code> record for each failed attempt, followed by the final record
+(<a href="https://github.com/facebookresearch/ProgramBench/issues/64">this issue</a> documents the 16.6.1 change;
+we observed the same pattern with <code>time="0.000"</code> in 16.7). A naive parser counts those empty records as passes.
+Treat repeated records of the same test in one file as <em>attempts</em>, and use the last one as the outcome.</p>
+<h2>3. Compare across CI runs</h2>
+<p>Reruns hide flakes that only show up once per run. Keep a history of results per commit:
+if <code>tests/test_checkout.py::test_pay</code> passed on commit <code>abc123</code> in one run and failed on
+<code>abc123</code> in another (for example after "Re-run failed jobs"), the code didn't change: it's flaky.</p>
+<h2>4. Flaky is not the same as broken</h2>
+<p>A test that fails on every run is a real bug, not a flake. Don't quarantine it; fix it. A useful rule:
+flag as <b>flaky</b> if it ever flipped on the same commit or passed on a retry; flag as <b>broken</b> if it fails in ≥90% of runs and never flips.</p>
+<h2>5. Quarantine, don't delete</h2>
+<p>Quarantined tests should keep running so you know when they're fixed, but stop blocking merges.
+In pytest, mark them as non-strict <code>xfail</code> at collection time. FlakeVault ships a plugin that does this from a quarantine file:</p>
+<pre>pytest -p flakevault.pytest_quarantine --junitxml=test-results/junit.xml</pre>
+<div class="cta"><b>Skip the scripting.</b> FlakeVault is a free, open-source GitHub Action that
+does all of this from your JUnit XML: same-commit flip detection, retry-pass detection, flaky vs. broken,
+and a job-summary report. History stays on a branch of your repo.
+<pre>- uses: REPLACE_GITHUB_USER/flakevault@v0
+  if: always()
+  with:
+    junit: &quot;test-results/**/*.xml&quot;</pre><a href="../index.html">See FlakeVault</a> · <a href="../index.html#pricing">Pricing</a></div></article>
+<footer>Updated November 28, 2026. © 2026 FlakeVault · <a href="https://github.com/REPLACE_GITHUB_USER/flakevault">GitHub</a></footer></div></body></html>
