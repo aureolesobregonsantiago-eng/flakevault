@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://REPLACE_GITHUB_USER.github.io/flakevault/</loc></url>
-  <url><loc>https://REPLACE_GITHUB_USER.github.io/flakevault/docs/</loc></url>
-  <url><loc>https://REPLACE_GITHUB_USER.github.io/flakevault/docs/detect-flaky-tests-pytest.html</loc></url>
-  <url><loc>https://REPLACE_GITHUB_USER.github.io/flakevault/docs/detect-flaky-tests-jest.html</loc></url>
-  <url><loc>https://REPLACE_GITHUB_USER.github.io/flakevault/docs/detect-flaky-tests-playwright.html</loc></url>
-  <url><loc>https://REPLACE_GITHUB_USER.github.io/flakevault/docs/detect-flaky-tests-go.html</loc></url>
-  <url><loc>https://REPLACE_GITHUB_USER.github.io/flakevault/docs/quarantine-flaky-tests-github-actions.html</loc></url>
-  <url><loc>https://REPLACE_GITHUB_USER.github.io/flakevault/docs/buildpulse-alternative.html</loc></url>
-  <url><loc>https://REPLACE_GITHUB_USER.github.io/flakevault/docs/currents-alternative.html</loc></url>
+  <url><loc>https://aureolesobregonsantiago.github.io/flakevault/</loc></url>
+  <url><loc>https://aureolesobregonsantiago.github.io/flakevault/docs/</loc></url>
+  <url><loc>https://aureolesobregonsantiago.github.io/flakevault/docs/detect-flaky-tests-pytest.html</loc></url>
+  <url><loc>https://aureolesobregonsantiago.github.io/flakevault/docs/detect-flaky-tests-jest.html</loc></url>
+  <url><loc>https://aureolesobregonsantiago.github.io/flakevault/docs/detect-flaky-tests-playwright.html</loc></url>
+  <url><loc>https://aureolesobregonsantiago.github.io/flakevault/docs/detect-flaky-tests-go.html</loc></url>
+  <url><loc>https://aureolesobregonsantiago.github.io/flakevault/docs/quarantine-flaky-tests-github-actions.html</loc></url>
+  <url><loc>https://aureolesobregonsantiago.github.io/flakevault/docs/buildpulse-alternative.html</loc></url>
+  <url><loc>https://aureolesobregonsantiago.github.io/flakevault/docs/currents-alternative.html</loc></url>
 </urlset>

@@ -3,8 +3,8 @@ Run: python scripts/gen_docs.py   (BASE_URL is replaced at launch by scripts/lau
 import html
 import os
 
-BASE_URL = "https://REPLACE_GITHUB_USER.github.io/flakevault"
-GH = "REPLACE_GITHUB_USER/flakevault"
+BASE_URL = "https://aureolesobregonsantiago.github.io/flakevault"
+GH = "aureolesobregonsantiago/flakevault"
 CHECKED = "November 28, 2026"
 OUT = os.path.join(os.path.dirname(__file__), "..", "landing", "docs")
 

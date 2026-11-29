@@ -26,7 +26,7 @@ import urllib.request
 from dataclasses import dataclass
 
 API = "https://api.polar.sh/v1/customer-portal/license-keys"
-UA = "flakevault/0.1 (+https://github.com/REPLACE_GITHUB_USER/flakevault)"
+UA = "flakevault/0.1 (+https://github.com/aureolesobregonsantiago/flakevault)"
 
 # ---- filled in at launch (scripts/launch.sh does it from launch.env) ----
 POLAR_ORG_ID = os.environ.get("FLAKEVAULT_POLAR_ORG_ID", "REPLACE_WITH_POLAR_ORG_UUID")

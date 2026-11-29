@@ -18,7 +18,7 @@
 - [ ] Manual: tick "Publish to Marketplace" on the v0.1.0 release (printed by the script)
 
 ## After launch (Santiago approves each before it goes out)
-- [ ] Submit sitemap in Google Search Console (`https://<user>.github.io/flakevault/sitemap.xml`)
+- [ ] Submit sitemap in Google Search Console (`https://aureolesobregonsantiago.github.io/flakevault/sitemap.xml`)
 - [ ] Show HN post (`launch/show-hn.md`)
 - [ ] Product Hunt launch (`launch/product-hunt.md`)
 - [ ] Buy a test Pro license in Polar sandbox or with a 100% discount code and run the Action on a private test repo

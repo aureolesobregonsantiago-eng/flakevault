@@ -3,7 +3,7 @@
 **Title (≤80 chars):**
 Show HN: FlakeVault – flaky test detection that keeps your data in your repo
 
-**URL:** https://github.com/REPLACE_GITHUB_USER/flakevault
+**URL:** https://github.com/aureolesobregonsantiago/flakevault
 
 **Text:**
 Hi HN, I'm Santiago, a 19-year-old developer from Mexico City.

@@ -6,7 +6,7 @@ from .detect import TestStats
 
 MARKER = "<!-- flakevault-report -->"
 # Set to the real landing page after it is published (GitHub Pages).
-UPGRADE_URL = "https://REPLACE_GITHUB_USER.github.io/flakevault/#pricing"
+UPGRADE_URL = "https://aureolesobregonsantiago.github.io/flakevault/#pricing"
 
 
 def markdown(stats: list[TestStats], runs: int, pro: bool, limit: int = 25) -> str:

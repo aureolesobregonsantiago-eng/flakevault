@@ -3,7 +3,7 @@
 **Name:** FlakeVault
 **Tagline (≤60 chars):** Find flaky tests without sending your data anywhere
 **Topics:** Developer Tools, GitHub, Open Source, Software Engineering
-**Links:** https://REPLACE_GITHUB_USER.github.io/flakevault/ · https://github.com/REPLACE_GITHUB_USER/flakevault
+**Links:** https://aureolesobregonsantiago.github.io/flakevault/ · https://github.com/aureolesobregonsantiago/flakevault
 **Pricing:** Free (open source) · Pro $19/mo · Team $49/mo
 
 **Description (≤260 chars):**
